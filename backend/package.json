@@ -1,0 +1,14 @@
+{
+  "name": "ctrl-geek",
+  "version": "1.0.0",
+  "description": "Sistema de gerenciamento de produtos geek",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "mysql2": "^3.24.6"
+  }
+}

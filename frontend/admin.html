@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTRL GEEK - Administração</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="icon" href="img/icone.png">
+</head>
+<body>
+
+    <header>
+        <h1>CTRL GEEK</h1>
+        <p>Painel administrativo</p>
+        <a href="index.html">Voltar para a loja</a>
+    </header>
+
+    <main class="container">
+
+        <div class="titulo-secao">
+            <div>
+                <h2>Gerenciar produtos</h2>
+                <p>Cadastre e organize seus colecionáveis.</p>
+            </div>
+
+            <button id="btnCadastrar" type="button">
+                + Cadastrar produto
+            </button>
+        </div>
+
+        <input type="text" id="pesquisa"
+            placeholder="Pesquisar produto pelo nome...">
+
+        <section class="tabela-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Imagem</th>
+                        <th>Nome</th>
+                        <th>Categoria</th>
+                        <th>Marca</th>
+                        <th>Preço</th>
+                        <th>Estoque</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listarProdutos"></tbody>
+            </table>
+
+            <p id="mensagemVazia" hidden>
+                Nenhum produto cadastrado.
+            </p>
+
+        </section>
+
+    </main>
+
+    <dialog id="modalCadastro">
+
+        <h2>Cadastro de produto</h2>
+
+        <form id="formProduto">
+
+            <label for="nome">Nome do produto</label>
+            <input type="text" id="nome" required maxlength="100">
+
+            <label for="categoria">Categoria</label>
+            <select id="categoria" required>
+                <option value="">Selecione</option>
+                <option value="Action Figures">Action Figures</option>
+                <option value="Funko Pop">Funko Pop</option>
+                <option value="Estátuas">Estátuas</option>
+                <option value="Miniaturas">Miniaturas</option>
+                <option value="Réplicas">Réplicas</option>
+            </select>
+
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" required></textarea>
+
+            <label for="marca">Marca</label>
+            <input type="text" id="marca" required>
+
+            <label for="preco">Preço (R$)</label>
+            <input type="number" id="preco" min="0" step="0.01" required>
+
+            <label for="quantidade">Quantidade em estoque</label>
+            <input type="number" id="quantidade" min="0" step="1" required>
+
+            <label for="imagem_url">URL da imagem</label>
+            <input type="url" id="imagem_url" required>
+
+            <label for="data_lancamento">Data de lançamento</label>
+            <input type="date" id="data_lancamento">
+
+            <label>Condição</label>
+
+            <div class="opcoes">
+                <label>
+                    <input type="radio" name="condicao" value="Novo" checked>
+                    Novo
+                </label>
+
+                <label>
+                    <input type="radio" name="condicao" value="Usado">
+                    Usado
+                </label>
+            </div>
+
+            <div class="opcoes">
+                <label>
+                    <input type="checkbox" id="destaque">
+                    Produto em destaque
+                </label>
+            </div>
+
+            <div class="acoes">
+                <button type="button" id="btnCancelar">Cancelar</button>
+                <button type="submit">Salvar produto</button>
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <script src="js/admin.js"></script>
+
+</body>
+</html>
